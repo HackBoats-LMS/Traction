@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { useAuthStore } from '@/atlas-stores/atlas-auth-store';
-import { ShieldCheck, Search, Loader2, Upload, UserPlus, XCircle, Trash2 } from 'lucide-react';
+import { ShieldCheck, Search, Loader2, Upload, UserPlus, XCircle, Trash2, MapPinOff } from 'lucide-react';
 import { Avatar } from '@/components/atlas-ui/avatar';
 
 interface AdminUser {
@@ -104,6 +104,27 @@ export default function AdminPage() {
       }
     } catch (err) {
       console.error('Failed to delete user', err);
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
+  const clearUserLocation = async (userId: string) => {
+    if (userId === 'admin_user_id') return;
+    if (!confirm('Are you sure you want to remove this user\'s map location? They will be notified.')) return;
+    
+    setUpdatingId(userId);
+    try {
+      const res = await fetch('/atlas/api/admin/users/clear-location', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId })
+      });
+      if (res.ok) {
+        alert('User location removed and user notified.');
+      }
+    } catch (err) {
+      console.error('Failed to clear location', err);
     } finally {
       setUpdatingId(null);
     }
@@ -398,6 +419,18 @@ export default function AdminPage() {
                                 'Revoke Admin'
                               ) : (
                                 'Make Admin'
+                              )}
+                            </button>
+                            <button
+                              onClick={() => clearUserLocation(u.id)}
+                              disabled={updatingId === u.id}
+                              className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-gray-400 hover:text-orange-500 hover:bg-orange-50 transition-colors disabled:opacity-50"
+                              title="Clear Location"
+                            >
+                              {updatingId === u.id ? (
+                                <Loader2 size={14} className="animate-spin" />
+                              ) : (
+                                <MapPinOff size={16} />
                               )}
                             </button>
                             <button

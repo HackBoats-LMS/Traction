@@ -17,6 +17,7 @@ export interface UserProfile {
   currentCity?: string;
   category?: string;
   customCategory?: string;
+  mapIcon?: string;
   phone?: string;
   googleMapsLink?: string;
   role?: 'user' | 'admin';

@@ -127,7 +127,7 @@ function DiscoverContent() {
   }
 
   const selectedCategory = selectedMember 
-    ? (BUSINESS_CATEGORIES.find(c => c.id === selectedMember.category) || BUSINESS_CATEGORIES[0]) 
+    ? (BUSINESS_CATEGORIES.find(c => c.id === selectedMember.category) || BUSINESS_CATEGORIES.find(c => c.id === 'other') || BUSINESS_CATEGORIES[0]) 
     : null;
   const SelectedIcon = selectedCategory?.icon;
 
@@ -256,8 +256,8 @@ function DiscoverContent() {
                       >
                         <ArrowLeft size={12} /> Back to List
                       </button>
-                      <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center -mb-8 relative z-10 border border-gray-100" style={{ color: selectedCategory.color }}>
-                        <SelectedIcon size={32} />
+                      <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center -mb-8 relative z-10 border border-gray-100 bg-gray-50">
+                        <span className="text-4xl">{SelectedIcon}</span>
                       </div>
                     </div>
 
@@ -357,7 +357,7 @@ function DiscoverContent() {
                         <div className="p-6 text-center text-sm font-semibold text-gray-500">No businesses found. Try adjusting your search.</div>
                       ) : (
                         filteredMembers.map(member => {
-                          const cat = BUSINESS_CATEGORIES.find(c => c.id === member.category) || BUSINESS_CATEGORIES[0];
+                          const cat = BUSINESS_CATEGORIES.find(c => c.id === member.category) || BUSINESS_CATEGORIES.find(c => c.id === 'other') || BUSINESS_CATEGORIES[0];
                           const Icon = cat.icon;
                           const isMe = member.id === user?.id;
                           return (
@@ -371,8 +371,8 @@ function DiscoverContent() {
                               }}
                               className={`w-full text-left p-4 bg-white rounded-2xl hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer flex items-center gap-4 ${isMe ? 'border-2 border-[#e62e3d] shadow-sm' : 'border border-gray-100'}`}
                             >
-                              <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: `${cat.color}15`, color: cat.color }}>
-                                <Icon size={20} />
+                              <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-gray-50 border border-gray-100">
+                                <span className="text-2xl">{cat.icon}</span>
                               </div>
                               <div className="flex-1 min-w-0">
                                 <h4 className="font-bold text-sm text-gray-900 truncate flex items-center gap-2">
@@ -405,10 +405,10 @@ function DiscoverContent() {
               <MapSkeleton />
             </div>
           ) : (
-            <div className="w-full relative h-[calc(100dvh-4rem)]">
+            <div className="w-full relative h-[calc(100dvh-4rem)] flex flex-col bg-gray-50/50">
               {/* Mobile Search Bar */}
-              <div className="absolute top-4 left-4 right-4 z-[1000]">
-                <div className="relative flex flex-col bg-white border border-gray-200 rounded-2xl shadow-xl overflow-hidden">
+              <div className={`z-[1000] shrink-0 ${mobileView === 'map' ? 'absolute top-4 left-4 right-4' : 'p-4 pb-2'}`}>
+                <div className={`relative flex flex-col bg-white border border-gray-200 rounded-2xl overflow-hidden ${mobileView === 'map' ? 'shadow-xl' : 'shadow-sm'}`}>
                   <div className="flex items-center px-3.5 py-2.5 gap-2.5 border-b border-gray-100">
                     <Search size={16} className="text-gray-400 shrink-0" />
                     <input 
@@ -476,7 +476,7 @@ function DiscoverContent() {
                   </button>
                 </>
               ) : (
-                <div className="flex-1 overflow-y-auto bg-gray-50/50 p-4 pb-24">
+                <div className="flex-1 overflow-y-auto p-4 pt-2 pb-24">
                   <div className="space-y-3">
                     {loading ? (
                       Array.from({ length: 4 }).map((_, i) => (
@@ -494,7 +494,7 @@ function DiscoverContent() {
                       </div>
                     ) : (
                       filteredMembers.map(member => {
-                        const cat = BUSINESS_CATEGORIES.find(c => c.id === member.category) || BUSINESS_CATEGORIES[0];
+                        const cat = BUSINESS_CATEGORIES.find(c => c.id === member.category) || BUSINESS_CATEGORIES.find(c => c.id === 'other') || BUSINESS_CATEGORIES[0];
                         const Icon = cat.icon;
                         const isMe = member.id === user?.id;
                         return (
@@ -503,8 +503,8 @@ function DiscoverContent() {
                             onClick={() => setSelectedMember(member)}
                             className={`w-full text-left p-4 bg-white rounded-2xl hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer flex items-center gap-4 ${isMe ? 'border-2 border-[#e62e3d] shadow-sm' : 'border border-gray-100'}`}
                           >
-                            <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: `${cat.color}15`, color: cat.color }}>
-                              <Icon size={20} />
+                            <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-gray-50 border border-gray-100">
+                              <span className="text-2xl">{cat.icon}</span>
                             </div>
                             <div className="flex-1 min-w-0">
                               <h4 className="font-bold text-sm text-gray-900 truncate flex items-center gap-2">
@@ -542,12 +542,12 @@ function DiscoverContent() {
                     <div className="h-28 relative flex items-end justify-between p-5 shrink-0" style={{ backgroundColor: `${selectedCategory.color}20` }}>
                       <button 
                         onClick={() => setSelectedMember(null)}
-                        className="absolute top-4 right-4 bg-white/70 hover:bg-white p-2 rounded-full text-gray-700 shadow-sm transition-colors"
+                        className="absolute top-4 right-4 bg-white/70 hover:bg-white p-2 rounded-full text-gray-700 shadow-sm transition-colors cursor-pointer"
                       >
                         <X size={20} />
                       </button>
-                      <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center -mb-8 relative z-10 border border-gray-100" style={{ color: selectedCategory.color }}>
-                        <SelectedIcon size={32} />
+                      <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center -mb-8 relative z-10 border border-gray-100 bg-gray-50">
+                        <span className="text-4xl">{SelectedIcon}</span>
                       </div>
                     </div>
 

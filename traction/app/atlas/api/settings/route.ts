@@ -9,7 +9,7 @@ export async function PATCH(request: NextRequest) {
     if (!session) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
     const body = await request.json();
-    const { name, profession, company, bio, latitude, longitude, city, address, category, customCategory, phone, googleMapsLink } = body;
+    const { name, profession, company, bio, latitude, longitude, city, address, category, customCategory, mapIcon, phone, googleMapsLink } = body;
 
     const updateData: Record<string, unknown> = { updatedAt: new Date() };
     if (name !== undefined) updateData.name = name;
@@ -32,6 +32,7 @@ export async function PATCH(request: NextRequest) {
     if (address !== undefined) updateData.address = address;
     if (category !== undefined) updateData.category = category;
     if (customCategory !== undefined) updateData.customCategory = customCategory;
+    if (mapIcon !== undefined) updateData.mapIcon = mapIcon;
     if (phone !== undefined) updateData.phone = phone;
     if (googleMapsLink !== undefined) updateData.googleMapsLink = googleMapsLink;
 
@@ -57,6 +58,7 @@ export async function PATCH(request: NextRequest) {
         currentCity: user.currentCity || '',
         category: user.category || '',
         customCategory: user.customCategory || '',
+        mapIcon: user.mapIcon || '',
         phone: user.phone || '',
         googleMapsLink: user.googleMapsLink || '',
         isApproved: user.isApproved ?? true,

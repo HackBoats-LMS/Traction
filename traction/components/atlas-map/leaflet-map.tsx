@@ -71,22 +71,38 @@ export default function LeafletMap({ userLocation, members, mapCenter, onMarkerC
     iconAnchor: [8, 8],
   }), []);
 
-  const getBusinessIcon = (categoryId?: string, isCurrentUser?: boolean) => {
-    const safeCategoryId = categoryId || 'other';
-    const cacheKey = `${safeCategoryId}-${isCurrentUser ? 'me' : 'other'}`;
+  const getBusinessIcon = (member: AtlasMember, isCurrentUser?: boolean) => {
+    let safeCategoryId = member.category || 'other';
+    let mapIcon = member.mapIcon;
+
+    // Backward compatibility for old emojis
+    const isKnownCategory = BUSINESS_CATEGORIES.some(c => c.id === safeCategoryId);
+    if (!isKnownCategory && safeCategoryId !== 'other') {
+      mapIcon = mapIcon || safeCategoryId;
+      safeCategoryId = 'other';
+    }
+
+    const cacheKey = `${mapIcon || safeCategoryId}-${isCurrentUser ? 'me' : 'other'}`;
     if (iconCache.has(cacheKey)) return iconCache.get(cacheKey)!;
     
-    const category = BUSINESS_CATEGORIES.find(c => c.id === safeCategoryId) || BUSINESS_CATEGORIES[BUSINESS_CATEGORIES.length - 1];
-    const IconComponent = category.icon;
-    const iconSvg = renderToString(<IconComponent size={isCurrentUser ? 20 : 18} strokeWidth={2.5} color="white" />);
+    const category = BUSINESS_CATEGORIES.find(c => c.id === safeCategoryId) || BUSINESS_CATEGORIES.find(c => c.id === 'other') || BUSINESS_CATEGORIES[0];
+    
+    let iconContent = '';
+    let bgColor = '#ffffff'; // White bg for emojis
+    
+    const cat = category || BUSINESS_CATEGORIES[BUSINESS_CATEGORIES.length - 1];
+    const finalEmoji = mapIcon || cat.icon;
+    
+    iconContent = `<span style="font-size: ${isCurrentUser ? '24px' : '22px'}; line-height: 1;">${finalEmoji}</span>`;
+    bgColor = '#ffffff'; // White bg for emojis
 
     const borderStyle = isCurrentUser ? '3px solid #e62e3d' : '3px solid white';
 
     const icon = L.divIcon({
       className: 'custom-leaflet-marker leaflet-business-marker',
       html: `
-        <div style="position:relative;width:36px;height:36px;background:${category.color};border:${borderStyle};border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:transform 0.2s;cursor:pointer;">
-          ${iconSvg}
+        <div style="position:relative;width:36px;height:36px;background:${bgColor};border:${borderStyle};border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:transform 0.2s;cursor:pointer;">
+          ${iconContent}
           ${isCurrentUser ? '<div style="position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);background:#e62e3d;color:white;font-size:10px;font-weight:bold;padding:2px 6px;border-radius:12px;white-space:nowrap;box-shadow:0 2px 4px rgba(0,0,0,0.2);z-index:100;">You</div>' : ''}
         </div>
       `,
@@ -145,7 +161,7 @@ export default function LeafletMap({ userLocation, members, mapCenter, onMarkerC
             <Marker 
               key={b.id} 
               position={[b.latitude as number, b.longitude as number]} 
-              icon={getBusinessIcon(b.category, b.id === currentUserId)}
+              icon={getBusinessIcon(b, b.id === currentUserId)}
               eventHandlers={{
                 click: () => onMarkerClick?.(b)
               }}
