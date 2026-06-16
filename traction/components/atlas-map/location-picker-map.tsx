@@ -88,10 +88,14 @@ export default function LocationPickerMap({ initialLatitude, initialLongitude, o
   // Trigger initial geocode and map pan if props change from outside (e.g. from Google Maps link extraction)
   useEffect(() => {
     if (initialLatitude && initialLongitude) {
-      setMapCenter([initialLatitude, initialLongitude]);
-      Promise.resolve().then(() => {
-        reverseGeocode(initialLatitude, initialLongitude);
-      });
+      // Check distance to prevent infinite loops from the map's own onChange feedback
+      const distance = Math.pow(initialLatitude - mapCenter[0], 2) + Math.pow(initialLongitude - mapCenter[1], 2);
+      if (distance > 0.0000001 || !addressDetail) {
+        setMapCenter([initialLatitude, initialLongitude]);
+        Promise.resolve().then(() => {
+          reverseGeocode(initialLatitude, initialLongitude);
+        });
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialLatitude, initialLongitude]);
