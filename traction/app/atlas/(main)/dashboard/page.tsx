@@ -208,8 +208,15 @@ export default function DashboardPage() {
                     <h4 className="font-bold text-gray-900 text-sm truncate w-full">{m.name}</h4>
                     <p className="text-xs text-gray-500 font-medium truncate w-full mt-1">{m.profession}</p>
                     
-                    <div className="mt-4 text-[10px] font-bold text-gray-400 uppercase tracking-wider bg-gray-50 px-2.5 py-1.5 rounded-md w-full truncate">
-                      {m.city || 'Unknown'}
+                    <div className="mt-4 flex flex-col gap-1 w-full">
+                      <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider bg-gray-50 px-2.5 py-1.5 rounded-md w-full truncate">
+                        {m.city || 'Unknown'}
+                      </div>
+                      {m.chapterName && (
+                        <div className="text-[10px] font-bold text-blue-500 uppercase tracking-wider bg-blue-50 px-2.5 py-1.5 rounded-md w-full truncate border border-blue-100">
+                          {m.chapterName}
+                        </div>
+                      )}
                     </div>
                   </Link>
                 ))}
