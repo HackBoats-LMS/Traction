@@ -3,7 +3,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Save, LogOut, Loader2, Check, Sparkles, User, Briefcase, Building2, AlignLeft, MapPin, Phone, Link, Lock, Trash2 } from 'lucide-react';
+import { ArrowLeft, Save, LogOut, Loader2, Check, Sparkles, User, Briefcase, Building2, AlignLeft, MapPin, Phone, Link, Lock, Trash2, Users } from 'lucide-react';
 import { useAuthStore } from '@/atlas-stores/atlas-auth-store';
 import { useLocationStore } from '@/atlas-stores/atlas-location-store';
 import { Avatar } from '@/components/atlas-ui/avatar';
@@ -21,6 +21,7 @@ export default function SettingsPage() {
     bio: '',
     category: '',
     customCategory: '',
+    chapterName: '',
     mapIcon: '',
     latitude: null as number | null,
     longitude: null as number | null,
@@ -111,6 +112,7 @@ export default function SettingsPage() {
             prev.bio === user.bio &&
             prev.category === (user.category || '') &&
             prev.customCategory === (user.customCategory || '') &&
+            prev.chapterName === (user.chapterName || '') &&
             prev.latitude === (user.latitude ?? coords?.latitude ?? null) &&
             prev.longitude === (user.longitude ?? coords?.longitude ?? null) &&
             prev.city === (user.city || '') &&
@@ -137,6 +139,7 @@ export default function SettingsPage() {
             bio: user.bio,
             category: initCategory,
             customCategory: user.customCategory || '',
+            chapterName: user.chapterName || '',
             mapIcon: initMapIcon,
             latitude: user.latitude ?? coords?.latitude ?? null,
             longitude: user.longitude ?? coords?.longitude ?? null,
@@ -234,6 +237,21 @@ export default function SettingsPage() {
                       onChange={(e) => setForm({ ...form, customCategory: e.target.value })} 
                       className="w-full px-4 py-2.5 pl-11 bg-gray-50/70 border border-gray-200 rounded-xl text-sm focus:outline-none focus:bg-white focus:border-[#e62e3d] focus:ring-2 focus:ring-[#e62e3d]/15 transition-all text-gray-900 placeholder:text-gray-400" 
                       placeholder="e.g. Vintage Watch Restoration, Freelance Designer"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2">Chapter Name</label>
+                  <p className="text-[10px] text-gray-500 mb-2 leading-relaxed">Enter your chapter name if you belong to one.</p>
+                  <div className="relative">
+                    <Users size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                    <input 
+                      type="text"
+                      value={form.chapterName || ''} 
+                      onChange={(e) => setForm({ ...form, chapterName: e.target.value })} 
+                      className="w-full px-4 py-2.5 pl-11 bg-gray-50/70 border border-gray-200 rounded-xl text-sm focus:outline-none focus:bg-white focus:border-[#e62e3d] focus:ring-2 focus:ring-[#e62e3d]/15 transition-all text-gray-900 placeholder:text-gray-400" 
+                      placeholder="e.g. BNI Phoenix, Lions Club Downtown"
                     />
                   </div>
                 </div>

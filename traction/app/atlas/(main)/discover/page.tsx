@@ -31,7 +31,8 @@ function DiscoverContent() {
     const cat = BUSINESS_CATEGORIES.find(c => c.id === m.category);
     const catName = cat ? cat.name.toLowerCase() : '';
     const customCat = m.customCategory?.toLowerCase() || '';
-    return m.name.toLowerCase().includes(q) || catName.includes(q) || customCat.includes(q);
+    const chapter = m.chapterName?.toLowerCase() || '';
+    return m.name.toLowerCase().includes(q) || catName.includes(q) || customCat.includes(q) || chapter.includes(q);
   });
   const [mapFocus, setMapFocus] = useState<{latitude: number; longitude: number} | null>(null);
   
@@ -267,6 +268,11 @@ function DiscoverContent() {
                         <span className="text-[10px] font-bold tracking-wider uppercase" style={{ color: selectedCategory.color }}>
                           {selectedMember.customCategory ? selectedMember.customCategory : selectedCategory.name}
                         </span>
+                        {selectedMember.chapterName && (
+                          <span className="text-[10px] font-bold tracking-wider uppercase text-gray-500 ml-2">
+                            • {selectedMember.chapterName}
+                          </span>
+                        )}
                       </div>
                       <h2 className="text-2xl font-extrabold text-gray-900 mb-2 leading-tight">{selectedMember.name}</h2>
                       
@@ -381,6 +387,12 @@ function DiscoverContent() {
                                 </h4>
                                 <p className="text-xs font-medium text-gray-500 truncate mt-1 flex items-center gap-1">
                                   <MapPin size={10} /> {member.city}
+                                  {member.chapterName && (
+                                    <>
+                                      <span className="text-gray-300 mx-1">•</span>
+                                      <span className="truncate max-w-[80px]">{member.chapterName}</span>
+                                    </>
+                                  )}
                                   <span className="text-gray-300 mx-1">•</span> 
                                   <span style={{color: cat.color}}>{(member.distance ?? 0).toFixed(1)} km</span>
                                 </p>
@@ -513,6 +525,12 @@ function DiscoverContent() {
                               </h4>
                               <p className="text-xs font-medium text-gray-500 truncate mt-1 flex items-center gap-1">
                                 <MapPin size={10} /> {member.city}
+                                {member.chapterName && (
+                                  <>
+                                    <span className="text-gray-300 mx-1">•</span>
+                                    <span className="truncate max-w-[80px]">{member.chapterName}</span>
+                                  </>
+                                )}
                                 <span className="text-gray-300 mx-1">•</span> 
                                 <span style={{color: cat.color}}>{(member.distance ?? 0).toFixed(1)} km</span>
                               </p>
@@ -557,6 +575,11 @@ function DiscoverContent() {
                         <span className="text-[10px] font-bold tracking-wider uppercase" style={{ color: selectedCategory.color }}>
                           {selectedMember.customCategory ? selectedMember.customCategory : selectedCategory.name}
                         </span>
+                        {selectedMember.chapterName && (
+                          <span className="text-[10px] font-bold tracking-wider uppercase text-gray-500 ml-2">
+                            • {selectedMember.chapterName}
+                          </span>
+                        )}
                       </div>
                       <h2 className="text-2xl font-extrabold text-gray-900 mb-2 leading-tight">{selectedMember.name}</h2>
                       

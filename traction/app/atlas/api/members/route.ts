@@ -99,6 +99,7 @@ export async function GET(request: NextRequest) {
           avatar: u.avatar || '', city: u.city || '',
           category: category,
           customCategory: u.customCategory || '',
+          chapterName: u.chapterName || '',
           latitude: outLat,
           longitude: outLng,
           address: u.address || '',
